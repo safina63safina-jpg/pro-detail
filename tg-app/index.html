@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport-fit=cover нужен для корректной работы safe-area на iOS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>ProDetail</title>
+
+  <!-- Telegram Web App SDK — обязательно первым скриптом -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Контейнер экранов — здесь рендерятся все страницы -->
+    <div id="screen-wrap">
+      <div id="screen-container"></div>
+    </div>
+
+    <!-- Нижняя навигация (скрывается в режиме записи) -->
+    <nav id="bottom-nav" class="bottom-nav" role="navigation" aria-label="Навигация">
+
+      <button class="nav-tab active" data-tab="catalog" aria-label="Каталог услуг">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="13" y="3" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="3" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+          <rect x="13" y="13" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <span class="nav-label">Каталог</span>
+      </button>
+
+      <button class="nav-tab" data-tab="portfolio" aria-label="Портфолио работ">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/>
+          <path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="nav-label">Работы</span>
+      </button>
+
+      <button class="nav-tab" data-tab="bookings" aria-label="Мои записи">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="8" cy="15" r="1" fill="currentColor"/>
+          <circle cx="12" cy="15" r="1" fill="currentColor"/>
+          <circle cx="16" cy="15" r="1" fill="currentColor"/>
+        </svg>
+        <span class="nav-label">Записи</span>
+      </button>
+
+    </nav>
+
+    <!-- Экран-оффер: показывается один раз при первом открытии -->
+    <div id="offer-overlay" class="offer-overlay" hidden aria-modal="true" role="dialog">
+      <div class="offer-card">
+        <div class="offer-emoji">🎁</div>
+        <h2 class="offer-title">Скидка 15% на первую запись</h2>
+        <p class="offer-sub">Подпишитесь на бота — получите промокод в личное сообщение</p>
+        <ul class="offer-bullets">
+          <li>Напомним о записи за день</li>
+          <li>Первыми узнаёте о свободных окошках</li>
+          <li>Эксклюзивные акции для подписчиков</li>
+        </ul>
+        <button id="offer-cta" class="btn btn-primary offer-btn">Получить скидку 15%</button>
+        <button id="offer-skip" class="offer-skip">Пропустить</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Конфигурация: URL бэкенда.
+       Измени на реальный URL после деплоя на Beget -->
+  <script>
+    window.APP_CONFIG = {
+      apiUrl: 'http://localhost:3000'
+    };
+  </script>
+
+  <!-- Данные приложения (мок-данные для разработки) -->
+  <script src="js/data.js"></script>
+  <!-- API-клиент (подключается к бэкенду через ?s=STUDIO_UUID) -->
+  <script src="js/api.js"></script>
+  <!-- Основная логика -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
